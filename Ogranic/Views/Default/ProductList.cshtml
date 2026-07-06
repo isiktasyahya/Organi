@@ -1,0 +1,11 @@
+﻿
+@{
+    ViewData["Title"] = "ProductList";
+    Layout = "~/Views/UILayout/Index.cshtml";
+}
+
+@await Component.InvokeAsync("_ProductListPopUpComponentPartial")
+
+@await Component.InvokeAsync("_ProductListBreadcrumbComponentPartial")
+
+@await Component.InvokeAsync("_ProductListShopListComponentPartial")

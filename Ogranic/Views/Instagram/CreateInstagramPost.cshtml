@@ -1,0 +1,35 @@
+﻿@model InstagramPost
+@{
+    ViewData["PageTitle"] = "Yeni Instagram Görseli";
+    ViewData["BreadcrumbParent"] = "Instagram Gönderileri";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Yeni Instagram Görseli</h1>
+        <p class="page-desc">Galeriye yeni bir görsel ekleyin.</p>
+    </div>
+    <a href="/Instagram/InstagramPostList" class="btn-rc btn-rc-ghost">
+        <i class="fas fa-arrow-left"></i> Listeye Dön
+    </a>
+</div>
+
+<div class="rc-card" style="max-width:560px;">
+    <form asp-action="CreateInstagramPost" method="post">
+
+        <div class="mb-4">
+            <label class="rc-label">Görsel URL</label>
+            <input asp-for="ImageUrl" class="rc-input"
+                   placeholder="/template/assets/images/instagram/insta1.jpg" required />
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn-rc btn-rc-primary">
+                <i class="fas fa-check"></i> Kaydet
+            </button>
+            <a href="/Instagram/InstagramPostList" class="btn-rc btn-rc-ghost">İptal</a>
+        </div>
+
+    </form>
+</div>

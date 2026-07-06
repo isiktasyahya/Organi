@@ -1,0 +1,132 @@
+﻿@model List<Ogranic.Models.CartItemViewModel>
+@{
+    ViewData["Title"] = "Sepetim";
+    Layout = "~/Views/UILayout/Index.cshtml";
+}
+
+<!-- Breadcrumb -->
+<section class="breadcrumb_sec_1 position-relative">
+    <div class="breadcrumb_wrap sec_space_mid_small"
+         style="background-image: url(/template/assets/images/breadcrumb/breadcrumb1.png);">
+        <div class="breadcrumb_cont text-center">
+            <div class="breadcrumb_title">
+                <h2 class="text-white">Sepetim</h2>
+            </div>
+            <ul class="list-unstyled breadcrumb_item d-flex justify-content-center align-items-center text-white">
+                <li><a href="/"><i class="fas fa-home active"></i>Ana Sayfa</a></li>
+                <li><i class="fas fa-chevron-right"></i>Sepetim</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Sepet İçeriği -->
+<section class="cart_sec sec_space_large">
+    <div class="container">
+
+        @if (TempData["CartSuccess"] != null)
+        {
+            <div class="alert alert-success text-center">@TempData["CartSuccess"]</div>
+        }
+
+        @if (Model == null || !Model.Any())
+        {
+            <div class="text-center py-5">
+                <h3>Sepetinizde ürün bulunmuyor.</h3>
+                <a href="/Default/ProductList" class="btn text-uppercase text-white rounded-pill mt-3">
+                    Alışverişe Başla
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="cart_table_wrap">
+                <table class="cart_table w-100">
+                    <thead>
+                        <tr>
+                            <th>Fotoğraf</th>
+                            <th>Ürün Adı</th>
+                            <th>Fiyat</th>
+                            <th>Adet</th>
+                            <th>Toplam</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="cart_product position-relative">
+                                        <div class="item_image">
+                                            <img src="@item.ImageUrl" alt="@item.ProductName">
+                                        </div>
+                                        <form asp-controller="Cart" asp-action="RemoveFromCart" method="post" style="display:inline;">
+                                            <input type="hidden" name="cartItemId" value="@item.CartItemId" />
+                                            <button type="submit" class="remove_btn position-absolute">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="item_content">
+                                        <a href="/Default/ProductList">
+                                            <h4 class="item_title">@item.ProductName</h4>
+                                        </a>
+                                        <span class="item_type">Organik Ürün</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="price_text">₺@item.UnitPrice.ToString("0.00")</span>
+                                </td>
+                                <td>
+                                    <div class="quantity_input d-flex align-items-center justify-content-center">
+                                        <!-- Azalt -->
+                                        <form asp-controller="Cart" asp-action="UpdateQuantity" method="post" style="display:inline;">
+                                            <input type="hidden" name="cartItemId" value="@item.CartItemId" />
+                                            <input type="hidden" name="operation" value="decrease" />
+                                            <button type="submit" class="input_number_decrement border-0 bg-transparent" style="cursor:pointer;font-size:18px;">–</button>
+                                        </form>
+
+                                        <!-- Miktar -->
+                                        <span class="input_number px-3">@item.Quantity</span>
+
+                                        <!-- Artır -->
+                                        <form asp-controller="Cart" asp-action="UpdateQuantity" method="post" style="display:inline;">
+                                            <input type="hidden" name="cartItemId" value="@item.CartItemId" />
+                                            <input type="hidden" name="operation" value="increase" />
+                                            <button type="submit" class="input_number_increment border-0 bg-transparent" style="cursor:pointer;font-size:18px;">+</button>
+                                        </form>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="total_price">₺@item.SubTotal.ToString("0.00")</span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Sepet Toplamı -->
+            <div class="row justify-content-lg-end">
+                <div class="col col-lg-4 mt-5">
+                    <div class="cart_pricing_table text-uppercase">
+                        <h3 class="table_title text-center">Sepet Toplamı</h3>
+                        <ul class="ul_li_block clearfix">
+                            <li><span>Ara Toplam</span> <span>₺@Model.Sum(x => x.SubTotal).ToString("0.00")</span></li>
+                            <li><span>Toplam</span> <span>₺@Model.Sum(x => x.SubTotal).ToString("0.00")</span></li>
+                        </ul>
+                        <div class="btn_wrap pt-0 text-center">
+                            <form asp-controller="Order" asp-action="CompleteOrder" method="post">
+                                <button type="submit" class="btn text-uppercase text-white rounded-pill">
+                                    Siparişi Tamamla
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>

@@ -1,0 +1,61 @@
+﻿@model Testimonial
+@{
+    ViewData["PageTitle"] = "Yeni Yorum Ekle";
+    ViewData["BreadcrumbParent"] = "Müşteri Yorumları";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Yeni Yorum Ekle</h1>
+        <p class="page-desc">Sitede gösterilecek yeni bir müşteri yorumu oluşturun.</p>
+    </div>
+    <a href="/Testimonial/TestimonialList" class="btn-rc btn-rc-ghost">
+        <i class="fas fa-arrow-left"></i> Listeye Dön
+    </a>
+</div>
+
+<div class="rc-card" style="max-width:720px;">
+    <form asp-action="CreateTestimoial" method="post">
+
+        <div class="mb-3">
+            <label class="rc-label">Müşteri Adı Soyadı</label>
+            <input name="NameSurname" class="rc-input" placeholder="Örn: Ahmet Çelik" required />
+        </div>
+
+        <div class="mb-3">
+            <label class="rc-label">Unvan</label>
+            <input name="Title" class="rc-input" placeholder="Örn: Düzenli Müşteri" required />
+        </div>
+
+        <div class="mb-3">
+            <label class="rc-label">Görsel URL</label>
+            <input name="ImageUrl" class="rc-input" placeholder="/template/assets/images/testimonials/test-1.jpg" />
+        </div>
+
+        <div class="mb-3">
+            <label class="rc-label">Yorum Metni</label>
+            <textarea name="Description" class="rc-input" rows="4"
+                      placeholder="Müşterinin yorumunu buraya yazın..." required></textarea>
+        </div>
+
+        <div class="mb-4">
+            <label class="rc-label d-block mb-2">Durum</label>
+            <div class="d-flex align-items-center gap-2">
+                <input type="checkbox" name="IsActive" value="true" checked
+                       style="width:18px; height:18px; accent-color:var(--accent);" />
+                <span style="font-size:13.5px; color:var(--text-secondary);">Aktif (sitede gösterilsin)</span>
+            </div>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn-rc btn-rc-primary">
+                <i class="fas fa-check"></i> Kaydet
+            </button>
+            <a href="/Testimonial/TestimonialList" class="btn-rc btn-rc-ghost">
+                İptal
+            </a>
+        </div>
+
+    </form>
+</div>

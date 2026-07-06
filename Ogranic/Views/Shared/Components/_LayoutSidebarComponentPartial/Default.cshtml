@@ -1,0 +1,54 @@
+﻿@model List<Ogranic.Models.CartItemViewModel>
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasCart" aria-labelledby="offcanvasCartLabel">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="offcanvasCartLabel">Sepetim</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Kapat"></button>
+    </div>
+    <div class="offcanvas-body">
+        @if (Model == null || !Model.Any())
+        {
+            <p class="text-center py-4">Sepetiniz boş.</p>
+        }
+        else
+        {
+            <ul class="offcanvas_cart_list list-unstyled">
+                @foreach (var item in Model)
+                {
+                    <li class="d-flex align-items-center mb-3">
+                        <img src="@item.ImageUrl" alt="@item.ProductName"
+                             style="width:60px;height:60px;object-fit:cover;border-radius:8px;margin-right:12px;">
+                        <div class="flex-grow-1">
+                            <h6 class="mb-1">@item.ProductName</h6>
+                            <span>@item.Quantity x ₺@item.UnitPrice.ToString("0.00")</span>
+                        </div>
+                        <form asp-controller="Cart" asp-action="RemoveFromCart" method="post">
+                            <input type="hidden" name="cartItemId" value="@item.CartItemId" />
+                            <button type="submit" class="btn btn-sm text-danger border-0 bg-transparent">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </form>
+                    </li>
+                }
+            </ul>
+
+            <hr>
+
+            <div class="d-flex justify-content-between mb-2">
+                <strong>Ara Toplam:</strong>
+                <strong>₺@Model.Sum(x => x.SubTotal).ToString("0.00")</strong>
+            </div>
+            <div class="d-flex justify-content-between mb-4">
+                <strong>Toplam:</strong>
+                <strong class="text-success">₺@Model.Sum(x => x.SubTotal).ToString("0.00")</strong>
+            </div>
+
+            <a href="/Cart/Index" class="btn btn-outline-success w-100 mb-2 rounded-pill">
+                Sepete Git
+            </a>
+            <a href="/Cart/Index/" class="btn btn-success w-100 rounded-pill">
+                Siparişi Tamamla
+            </a>
+        }
+    </div>
+</div>

@@ -1,0 +1,195 @@
+﻿@model List<Product>
+@{
+    ViewData["PageTitle"] = "Ürünler";
+    ViewData["BreadcrumbParent"] = "Ürün Yönetimi";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+
+    var kategoriler = ViewBag.Categories as List<Ogranic.Entities.Category>;
+    int currentPage = ViewBag.CurrentPage ?? 1;
+    int totalPages = ViewBag.TotalPages ?? 1;
+    string currentSort = ViewBag.CurrentSort ?? "default";
+
+    int totalProducts = ViewBag.TotalProducts ?? 0;
+    int activeCount = ViewBag.ActiveCount ?? 0;
+    int outOfStockCount = ViewBag.OutOfStockCount ?? 0;
+    int discountedCount = ViewBag.DiscountedCount ?? 0;
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Ürünler</h1>
+        <p class="page-desc">Mağazadaki tüm ürünleri görüntüleyin, düzenleyin ve yönetin.</p>
+    </div>
+    <a href="/Product/CreateProduct" class="btn-rc btn-rc-primary">
+        <i class="fas fa-plus"></i> Yeni Ürün Ekle
+    </a>
+</div>
+
+@* Üst özet kartları — TÜM ürünler üzerinden (sayfadan bağımsız) *@
+<div class="row g-3 mb-4">
+    <div class="col-md-3 col-6">
+        <div class="stat-card">
+            <div style="font-size:12px; color:var(--text-muted); text-transform:uppercase; letter-spacing:.5px;">Toplam Ürün</div>
+            <div style="font-size:26px; font-weight:700; color:var(--text-primary); font-family:var(--font-mono);">@totalProducts</div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="stat-card">
+            <div style="font-size:12px; color:var(--text-muted); text-transform:uppercase; letter-spacing:.5px;">Aktif Ürün</div>
+            <div style="font-size:26px; font-weight:700; color:var(--accent); font-family:var(--font-mono);">@activeCount</div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="stat-card">
+            <div style="font-size:12px; color:var(--text-muted); text-transform:uppercase; letter-spacing:.5px;">Stokta Yok</div>
+            <div style="font-size:26px; font-weight:700; color:#c0392b; font-family:var(--font-mono);">@outOfStockCount</div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="stat-card">
+            <div style="font-size:12px; color:var(--text-muted); text-transform:uppercase; letter-spacing:.5px;">İndirimli</div>
+            <div style="font-size:26px; font-weight:700; color:#d68910; font-family:var(--font-mono);">@discountedCount</div>
+        </div>
+    </div>
+</div>
+
+@* SIRALAMA ÇUBUĞU *@
+<div class="rc-card" style="margin-bottom:16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+    <div style="font-size:13.5px; color:var(--text-secondary);">
+        <i class="fas fa-sort"></i> Sıralama:
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <a href="/Product/ProductList?sort=default" class="btn-rc @(currentSort == "default" ? "btn-rc-primary" : "btn-rc-ghost")" style="padding:6px 12px; font-size:12.5px;">Varsayılan</a>
+        <a href="/Product/ProductList?sort=stock_desc" class="btn-rc @(currentSort == "stock_desc" ? "btn-rc-primary" : "btn-rc-ghost")" style="padding:6px 12px; font-size:12.5px;">Stok ↓ (Çok)</a>
+        <a href="/Product/ProductList?sort=stock_asc" class="btn-rc @(currentSort == "stock_asc" ? "btn-rc-primary" : "btn-rc-ghost")" style="padding:6px 12px; font-size:12.5px;">Stok ↑ (Az)</a>
+        <a href="/Product/ProductList?sort=price_desc" class="btn-rc @(currentSort == "price_desc" ? "btn-rc-primary" : "btn-rc-ghost")" style="padding:6px 12px; font-size:12.5px;">Fiyat ↓ (Yüksek)</a>
+        <a href="/Product/ProductList?sort=price_asc" class="btn-rc @(currentSort == "price_asc" ? "btn-rc-primary" : "btn-rc-ghost")" style="padding:6px 12px; font-size:12.5px;">Fiyat ↑ (Düşük)</a>
+        <a href="/Product/ProductList?sort=rating_desc" class="btn-rc @(currentSort == "rating_desc" ? "btn-rc-primary" : "btn-rc-ghost")" style="padding:6px 12px; font-size:12.5px;">Puan ↓</a>
+        <a href="/Product/ProductList?sort=name_asc" class="btn-rc @(currentSort == "name_asc" ? "btn-rc-primary" : "btn-rc-ghost")" style="padding:6px 12px; font-size:12.5px;">İsim (A-Z)</a>
+    </div>
+</div>
+
+<div class="rc-card p-0" style="overflow:hidden;">
+    <table class="rc-table">
+        <thead>
+            <tr>
+                <th style="width:70px;">Görsel</th>
+                <th>Ürün</th>
+                <th style="width:130px;">Kategori</th>
+                <th style="width:120px;">Fiyat</th>
+                <th style="width:90px;">Stok</th>
+                <th style="width:90px;">Puan</th>
+                <th style="width:90px;">Durum</th>
+                <th style="width:140px; text-align:right;">İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    var kategoriAdi = kategoriler?.FirstOrDefault(c => c.CategoryId == item.CategoryId)?.Name ?? "-";
+
+                    <tr>
+                        <td>
+                            <img src="@item.ImageUrl" alt="@item.Name"
+                                 style="width:48px; height:48px; border-radius:8px; object-fit:cover; border:1px solid var(--mist);" />
+                        </td>
+                        <td>
+                            <div style="font-weight:600; color:var(--text-primary);">@item.Name</div>
+                            @if (!string.IsNullOrEmpty(item.BadgeText))
+                            {
+                                <span class="rc-badge rc-badge-info" style="margin-top:4px;">@item.BadgeText</span>
+                            }
+                        </td>
+                        <td style="color:var(--text-secondary);">@kategoriAdi</td>
+                        <td style="font-family:var(--font-mono);">
+                            <span style="font-weight:700; color:var(--accent);">₺@item.Price.ToString("0.00")</span>
+                            @if (item.OldPrice.HasValue)
+                            {
+                                <div style="font-size:12px; color:var(--text-muted); text-decoration:line-through;">₺@item.OldPrice.Value.ToString("0.00")</div>
+                            }
+                        </td>
+                        <td style="font-family:var(--font-mono);">
+                            @if (item.StockQuantity > 0)
+                            {
+                                <span style="color:var(--text-secondary);">@item.StockQuantity @item.Unit</span>
+                            }
+                            else
+                            {
+                                <span class="rc-badge rc-badge-danger">Tükendi</span>
+                            }
+                        </td>
+                        <td style="font-family:var(--font-mono); color:#d68910;">
+                            <i class="fas fa-star" style="font-size:11px;"></i> @item.AverageRating
+                        </td>
+                        <td>
+                            @if (item.IsActive)
+                            {
+                                <span class="rc-badge rc-badge-success">Aktif</span>
+                            }
+                            else
+                            {
+                                <span class="rc-badge rc-badge-danger">Pasif</span>
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            <a href="/Product/UpdateProduct/@item.ProductId"
+                               class="btn-rc btn-rc-ghost" style="padding:6px 12px;">
+                                <i class="fas fa-pen"></i>
+                            </a>
+                            <a href="/Product/DeleteProduct/@item.ProductId"
+                               class="btn-rc btn-rc-danger" style="padding:6px 12px;"
+                               onclick="return confirm('@item.Name ürününü silmek istediğinize emin misiniz?');">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="8" style="text-align:center; padding:40px; color:var(--text-muted);">
+                        <i class="fas fa-box-open" style="font-size:28px; display:block; margin-bottom:8px;"></i>
+                        Henüz ürün eklenmemiş.
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@* SAYFALAMA — sort parametresi de korunuyor *@
+@if (totalPages > 1)
+{
+    <div class="d-flex justify-content-center align-items-center gap-2 mt-4">
+
+        @if (currentPage > 1)
+        {
+            <a href="/Product/ProductList?page=@(currentPage - 1)&sort=@currentSort" class="btn-rc btn-rc-ghost" style="padding:8px 14px;">
+                <i class="fas fa-chevron-left"></i> Önceki
+            </a>
+        }
+
+        @for (int i = 1; i <= totalPages; i++)
+        {
+            if (i == currentPage)
+            {
+                <a href="/Product/ProductList?page=@i&sort=@currentSort" class="btn-rc btn-rc-primary" style="padding:8px 14px; min-width:42px; justify-content:center;">@i</a>
+            }
+            else
+            {
+                <a href="/Product/ProductList?page=@i&sort=@currentSort" class="btn-rc btn-rc-ghost" style="padding:8px 14px; min-width:42px; justify-content:center;">@i</a>
+            }
+        }
+
+        @if (currentPage < totalPages)
+        {
+            <a href="/Product/ProductList?page=@(currentPage + 1)&sort=@currentSort" class="btn-rc btn-rc-ghost" style="padding:8px 14px;">
+                Sonraki <i class="fas fa-chevron-right"></i>
+            </a>
+        }
+
+    </div>
+}

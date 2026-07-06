@@ -1,0 +1,320 @@
+﻿@model LoginViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Giriş Yap - Organi</title>
+    <link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #059669 0%, #10b981 40%, #34d399 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .circle-1 {
+            top: -100px;
+            right: -60px;
+            width: 350px;
+            height: 350px;
+        }
+
+        .circle-2 {
+            bottom: -80px;
+            left: -50px;
+            width: 280px;
+            height: 280px;
+            background: rgba(255,255,255,0.08);
+        }
+
+        .circle-3 {
+            top: 40%;
+            left: 10%;
+            width: 100px;
+            height: 100px;
+            background: rgba(255,255,255,0.06);
+        }
+
+        .circle-4 {
+            top: 15%;
+            right: 20%;
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.08);
+        }
+
+        .login-wrap {
+            display: flex;
+            width: 100%;
+            max-width: 920px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 28px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.3);
+            box-shadow: 0 25px 70px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 1;
+        }
+        /* SOL TANITIM */
+        .login-left {
+            flex: 0.9;
+            padding: 55px 40px;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+            .login-left .logo-box {
+                width: 64px;
+                height: 64px;
+                background: rgba(255,255,255,0.25);
+                border-radius: 20px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 30px;
+                margin-bottom: 26px;
+            }
+
+            .login-left h1 {
+                font-size: 30px;
+                font-weight: 700;
+                margin-bottom: 10px;
+            }
+
+            .login-left .desc {
+                font-size: 14px;
+                color: rgba(255,255,255,0.85);
+                line-height: 1.7;
+                margin-bottom: 34px;
+            }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 14px;
+            margin-bottom: 18px;
+            color: rgba(255,255,255,0.95);
+        }
+
+            .feature .ic {
+                width: 38px;
+                height: 38px;
+                min-width: 38px;
+                background: rgba(255,255,255,0.2);
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 16px;
+            }
+        /* SAĞ FORM */
+        .login-right {
+            flex: 1.1;
+            background: rgba(255,255,255,0.97);
+            padding: 55px 45px;
+            border-radius: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+            .login-right h2 {
+                font-size: 28px;
+                font-weight: 700;
+                color: #065f46;
+                margin-bottom: 4px;
+            }
+
+            .login-right .subtitle {
+                font-size: 13px;
+                color: #6b7280;
+                margin-bottom: 32px;
+            }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .input-icon {
+            position: relative;
+        }
+
+            .input-icon i {
+                position: absolute;
+                left: 16px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: #10b981;
+                font-size: 15px;
+            }
+
+            .input-icon input {
+                width: 100%;
+                padding: 15px 16px 15px 44px;
+                border: 1.5px solid #d1fae5;
+                border-radius: 14px;
+                font-size: 14px;
+                font-family: 'Poppins', sans-serif;
+                background: #f0fdf4;
+                transition: all 0.25s;
+                outline: none;
+            }
+
+                .input-icon input::placeholder {
+                    color: #9ca3af;
+                }
+
+                .input-icon input:focus {
+                    border-color: #10b981;
+                    background: #ffffff;
+                    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12);
+                }
+
+        .btn-login {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #059669, #10b981);
+            color: #ffffff;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: all 0.25s;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+            .btn-login:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 12px 28px rgba(16, 185, 129, 0.4);
+            }
+
+        .register-link {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+            .register-link a {
+                color: #059669;
+                font-weight: 600;
+                text-decoration: none;
+            }
+
+                .register-link a:hover {
+                    text-decoration: underline;
+                }
+
+        .validation-error {
+            color: #dc2626;
+            font-size: 13px;
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
+        @@media (max-width: 820px) {
+            .login-left {
+                display: none;
+            }
+
+            .login-wrap {
+                max-width: 440px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="circle circle-1"></div>
+    <div class="circle circle-2"></div>
+    <div class="circle circle-3"></div>
+    <div class="circle circle-4"></div>
+
+    <div class="login-wrap">
+        <!-- SOL TANITIM -->
+        <div class="login-left">
+            <div class="logo-box"><i class="fas fa-leaf"></i></div>
+            <h1>Tekrar Hoş Geldin!</h1>
+            <p class="desc">Taze ve organik dünyaya geri dön. Seni bekleyen fırsatlar var.</p>
+            <div class="feature">
+                <span class="ic"><i class="fas fa-seedling"></i></span>
+                Taptaze organik ürünler
+            </div>
+            <div class="feature">
+                <span class="ic"><i class="fas fa-gift"></i></span>
+                Sana özel indirim kodların
+            </div>
+            <div class="feature">
+                <span class="ic"><i class="fas fa-truck"></i></span>
+                Hızlı ve güvenli teslimat
+            </div>
+        </div>
+
+        <!-- SAĞ FORM -->
+        <div class="login-right">
+            <h2>Giriş Yap</h2>
+            <p class="subtitle">Hesabına giriş yaparak alışverişe devam et.</p>
+
+            <div asp-validation-summary="All" class="validation-error"></div>
+
+            <form method="post">
+                <div class="form-group">
+                    <div class="input-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="text" asp-for="Username" placeholder="Kullanıcı adınız" />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="input-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" asp-for="Password" placeholder="Şifreniz" />
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-login">
+                    Giriş Yap <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <div class="register-link">
+                Hesabın yok mu? <a href="/Register/Index">Kayıt Ol</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

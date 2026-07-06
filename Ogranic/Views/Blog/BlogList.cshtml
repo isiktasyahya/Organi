@@ -1,0 +1,88 @@
+﻿@model List<Blog>
+@{
+    ViewData["PageTitle"] = "Blog Yazıları";
+    ViewData["BreadcrumbParent"] = "İçerik Yönetimi";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Blog Yazıları</h1>
+        <p class="page-desc">Ana sayfadaki blog yazılarını yönetin.</p>
+    </div>
+    <a href="/Blog/CreateBlog" class="btn-rc btn-rc-primary">
+        <i class="fas fa-plus"></i> Yeni Yazı Ekle
+    </a>
+</div>
+
+<div class="rc-card p-0" style="overflow:hidden;">
+    <table class="rc-table">
+        <thead>
+            <tr>
+                <th style="width:60px;">#</th>
+                <th style="width:80px;">Görsel</th>
+                <th>Başlık</th>
+                <th>Kategori</th>
+                <th style="width:120px;">Yazar</th>
+                <th style="width:110px;">Tarih</th>
+                <th style="width:90px;">Durum</th>
+                <th style="width:160px; text-align:right;">İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                int sira = 1;
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td style="font-family:var(--font-mono); color:var(--text-muted);">@sira</td>
+                        <td>
+                            <img src="@item.ImageUrl" alt="@item.Title"
+                                 style="width:48px; height:38px; border-radius:6px; object-fit:cover; border:1px solid var(--mist);" />
+                        </td>
+                        <td style="font-weight:600; color:var(--text-primary); max-width:240px;">@item.Title</td>
+                        <td>
+                            <span class="rc-badge rc-badge-info">@item.Subtitle</span>
+                        </td>
+                        <td style="color:var(--text-secondary);">@item.AuthorName</td>
+                        <td style="font-family:var(--font-mono); color:var(--text-secondary); font-size:13px;">
+                            @item.PublishedAt.ToString("dd.MM.yyyy")
+                        </td>
+                        <td>
+                            @if (item.IsPublished)
+                            {
+                                <span class="rc-badge rc-badge-success">Yayında</span>
+                            }
+                            else
+                            {
+                                <span class="rc-badge rc-badge-danger">Taslak</span>
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            <a href="/Blog/UpdateBlog/@item.BlogId"
+                               class="btn-rc btn-rc-ghost" style="padding:6px 12px;">
+                                <i class="fas fa-pen"></i>
+                            </a>
+                            <a href="/Blog/DeleteBlog/@item.BlogId"
+                               class="btn-rc btn-rc-danger" style="padding:6px 12px;"
+                               onclick="return confirm('Bu yazıyı silmek istediğinize emin misiniz?');">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    sira++;
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="8" style="text-align:center; padding:40px; color:var(--text-muted);">
+                        <i class="fas fa-inbox" style="font-size:28px; display:block; margin-bottom:8px;"></i>
+                        Henüz yazı eklenmemiş.
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

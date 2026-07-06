@@ -1,0 +1,94 @@
+﻿@model List<Ogranic.Entities.Product>
+
+<section class="product_section3" data-aos="fade-up" data-aos-duration="2000">
+    <div class="product_section3_wrap inner_p_all_40 position-relative">
+        <div class="container">
+            <div class="product_sec_content_wrap position-relative overflow-hidden shadow inner_p_all_100 bg-white">
+                <div class="team_top_content text-center">
+                    <div class="offer_sub_title d-flex align-items-center justify-content-center pb-2">
+                        <i class="far fa-circle"></i>
+                        <i class="far fa-circle"></i>
+                        <i class="far fa-circle"></i>
+                        <span class="text-uppercase px-3">ÇİFTLİĞİMİZDEN SOFRANIZA</span>
+                        <i class="far fa-circle"></i>
+                        <i class="far fa-circle"></i>
+                        <i class="far fa-circle"></i>
+                    </div>
+                    <div class="product_top_title text-center py-1">
+                        <h2>Güvenilir Organik Ürünler</h2>
+                    </div>
+                </div>
+
+                <div class="tab-content mt-4">
+                    <div class="row g-4">
+                        @foreach (var item in Model)
+                        {
+                            <div class="col-sm-6 col-lg-4">
+                                <div class="product_ctg_content_3 d-flex justify-content-center align-items-center position-relative">
+                                    <div class="prdc_ctg_product_img d-flex justify-content-center align-items-center me-3">
+                                        <img src="@item.ImageUrl" alt="@item.Name">
+                                    </div>
+                                    <div class="prdc_ctg_product_text">
+                                        <div class="prdc_ctg_product_rating my-1 rating_wrap d-flex">
+                                            <ul class="rating_star ul_li">
+                                                @for (int i = 1; i <= 5; i++)
+                                                {
+                                                    if (i <= item.AverageRating)
+                                                    {
+                                                        <li class="active"><i class="fas fa-star"></i></li>
+                                                    }
+                                                    else
+                                                    {
+                                                        <li><i class="far fa-star"></i></li>
+                                                    }
+                                                }
+                                            </ul>
+                                            <span class="shop_review_text">( @item.AverageRating )</span>
+                                        </div>
+                                        <div class="prdc_ctg_product_title my-2">
+                                            <a href="shop-list.html">
+                                                <h5>@item.Name</h5>
+                                            </a>
+                                        </div>
+                                        <div class="prdc_ctg_product_price mt-1 product_price">
+                                            <span class="sale_price pe-1">@item.Price.ToString("0.00") ₺</span>
+                                            @if (item.OldPrice.HasValue)
+                                            {
+                                                <del>@item.OldPrice.Value.ToString("0.00") ₺</del>
+                                            }
+                                        </div>
+                                        <ul class="product_action_btns ul_li_block d-flex">
+                                            <li>
+                                                <a class="tooltips" data-placement="top" title="Ürünü İncele" href="#!">
+                                                    <i class="fas fa-search"></i>
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="tooltips" data-placement="top" title="Sepete Ekle"
+                                                   href="#product_quick_view" data-bs-toggle="modal">
+                                                    <i class="fas fa-shopping-bag"></i>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="product_sec3_btn text-center mt-5">
+                    <a href="#!">
+                        <button type="button" class="btn custom_btn rounded-pill px-3 text-white">
+                            Alışverişe Başla <i class="fas fa-long-arrow-alt-right"></i>
+                        </button>
+                    </a>
+                </div>
+                <img class="product3_left_thumb position-absolute"
+                     src="/template/assets/images/shapes/shape17.png" alt="image_not_found">
+                <img class="product3_right_thumb position-absolute"
+                     src="/template/assets/images/shapes/shape18.png" alt="image_not_found">
+            </div>
+        </div>
+    </div>
+</section>

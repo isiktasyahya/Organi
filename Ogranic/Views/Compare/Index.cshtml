@@ -1,0 +1,174 @@
+﻿@model List<Ogranic.Models.CompareProductViewModel>
+@{
+    ViewData["Title"] = "Karşılaştırma";
+    Layout = "~/Views/UILayout/Index.cshtml";
+}
+
+<!-- Breadcrumb -->
+<section class="breadcrumb_sec_1 position-relative">
+    <div class="breadcrumb_wrap sec_space_mid_small"
+         style="background-image: url(/template/assets/images/breadcrumb/breadcrumb1.png);">
+        <div class="breadcrumb_cont text-center">
+            <div class="breadcrumb_title">
+                <h2 class="text-white">Karşılaştırma</h2>
+            </div>
+            <ul class="list-unstyled breadcrumb_item d-flex justify-content-center align-items-center text-white">
+                <li><a href="/"><i class="fas fa-home active"></i>Ana Sayfa</a></li>
+                <li><i class="fas fa-chevron-right"></i>Karşılaştırma</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Karşılaştırma -->
+<section class="compare_section sec_ptb_140 clearfix"
+         style="background-image: url(/template/assets/images/compare/compare-bg.jpg);" data-aos="fade-up"
+         data-aos="fade-up" data-aos-duration="2000">
+    <div class="container">
+        <div class="compare_content_wrap">
+
+            @if (Model == null || !Model.Any())
+            {
+                <div class="text-center py-5 bg-white rounded" style="padding:60px;">
+                    <h3>Karşılaştırma listeniz boş.</h3>
+                    <p class="text-muted">Ürünlere göz atıp karşılaştırmaya ekleyin.</p>
+                    <a href="/Default/ProductList" class="btn custom_btn rounded-pill text-white px-4 mt-2">
+                        Ürünleri Keşfet
+                    </a>
+                </div>
+            }
+            else
+            {
+                <table class="table text-center">
+                    <!-- Ürün başlıkları (görsel + ad + puan + fiyat) -->
+                    <thead>
+                        <tr>
+                            <th></th>
+                            @foreach (var item in Model)
+                            {
+                                <th>
+                                    <form asp-controller="Compare" asp-action="RemoveFromCompare" method="post" style="display:inline;">
+                                        <input type="hidden" name="productId" value="@item.ProductId" />
+                                        <button type="submit" class="remove_btn"><i class="fas fa-times"></i></button>
+                                    </form>
+                                    <div class="product_image">
+                                        <img src="@item.ImageUrl" alt="@item.Name" style="max-width:120px;">
+                                    </div>
+                                    <div class="product_content">
+                                        <span class="item_category text-uppercase">@item.CategoryName</span>
+                                        <h3 class="item_title">@item.Name</h3>
+                                        <ul class="rating_star2 ul_li_center clearfix">
+                                            @for (int i = 1; i <= 5; i++)
+                                            {
+                                                if (i <= item.AverageRating)
+                                                {
+                                                    <li><i class="fas fa-star"></i></li>
+                                                }
+                                                else
+                                                {
+                                                    <li><i class="far fa-star"></i></li>
+                                                }
+                                            }
+                                        </ul>
+                                        <span class="price_text">₺@item.Price.ToString("0.00")</span>
+                                    </div>
+                                </th>
+                            }
+                        </tr>
+                    </thead>
+
+                    <!-- Özellik satırları -->
+                    <tbody>
+                        <!-- Kategori -->
+                        <tr>
+                            <td class="text-start"><span class="equipment_title text-uppercase">Kategori</span></td>
+                            @foreach (var item in Model)
+                            {
+                                <td><span>@item.CategoryName</span></td>
+                            }
+                        </tr>
+                        <!-- Fiyat -->
+                        <tr>
+                            <td class="text-start"><span class="equipment_title text-uppercase">Fiyat</span></td>
+                            @foreach (var item in Model)
+                            {
+                                <td><span>₺@item.Price.ToString("0.00")</span></td>
+                            }
+                        </tr>
+                        <!-- Puan -->
+                        <tr>
+                            <td class="text-start"><span class="equipment_title text-uppercase">Puan</span></td>
+                            @foreach (var item in Model)
+                            {
+                                <td><span>@item.AverageRating / 5</span></td>
+                            }
+                        </tr>
+                        <!-- Kalori -->
+                        <tr>
+                            <td class="text-start"><span class="equipment_title text-uppercase">Kalori (kcal)</span></td>
+                            @foreach (var item in Model)
+                            {
+                                <td><span>@(item.Calories?.ToString() ?? "-")</span></td>
+                            }
+                        </tr>
+                        <!-- Protein -->
+                        <tr>
+                            <td class="text-start"><span class="equipment_title text-uppercase">Protein (g)</span></td>
+                            @foreach (var item in Model)
+                            {
+                                <td><span>@(item.Protein?.ToString() ?? "-")</span></td>
+                            }
+                        </tr>
+                        <!-- Yağ -->
+                        <tr>
+                            <td class="text-start"><span class="equipment_title text-uppercase">Yağ (g)</span></td>
+                            @foreach (var item in Model)
+                            {
+                                <td><span>@(item.Fat?.ToString() ?? "-")</span></td>
+                            }
+                        </tr>
+                        <!-- Karbonhidrat -->
+                        <tr>
+                            <td class="text-start"><span class="equipment_title text-uppercase">Karbonhidrat (g)</span></td>
+                            @foreach (var item in Model)
+                            {
+                                <td><span>@(item.Carbohydrates?.ToString() ?? "-")</span></td>
+                            }
+                        </tr>
+                        <!-- Menşei -->
+                        <tr>
+                            <td class="text-start"><span class="equipment_title text-uppercase">Menşei</span></td>
+                            @foreach (var item in Model)
+                            {
+                                <td><span>@(item.Origin ?? "-")</span></td>
+                            }
+                        </tr>
+                        
+                        <!-- Sepete Ekle -->
+                        <tr>
+                            <td class="text-start"><span class="equipment_title text-uppercase">Sepet</span></td>
+                            @foreach (var item in Model)
+                            {
+                                <td>
+                                    <form asp-controller="Cart" asp-action="AddToCart" method="post">
+                                        <input type="hidden" name="productId" value="@item.ProductId" />
+                                        <input type="hidden" name="quantity" value="1" />
+                                        <button type="submit" class="btn custom_btn rounded-pill text-white px-4">
+                                            Sepete Ekle
+                                        </button>
+                                    </form>
+                                </td>
+                            }
+                        </tr>
+                    </tbody>
+                </table>
+                <!-- Tablo bittikten sonra, compare_content_wrap içinde -->
+                <div class="text-center mt-4">
+                    <a href="/Default/ProductList" class="btn custom_btn rounded-pill text-white px-5 py-3">
+                        <i class="fas fa-plus me-2"></i> Karşılaştırmaya Ürün Ekle
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</section>

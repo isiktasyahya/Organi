@@ -1,0 +1,41 @@
+﻿@model Ogranic.Entities.PromoBanner
+
+@if (Model != null)
+{
+    <section class="sale2_section" data-aos="fade-up" data-aos-duration="2000">
+        <div class="sale2_section_wrap sec_space_xxlarge d-flex justify-content-center align-items-center"
+             style="background-image: url(@Model.ImageUrl)">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-6"></div>
+                    <div class="col-lg-6">
+                        <div class="sale2_content_wrap ps-3">
+                            <div class="sale2_sub_title pb-3 position-relative">
+                                <img class="sub_title_bg" src="/template/assets/images/shapes/shape2.png"
+                                     alt="image_not_found">
+                                <h6 class="text-white text-uppercase position-absolute">
+                                    @Model.SubTitle
+                                </h6>
+                            </div>
+                            <div class="sale2_title py-2">
+                                <h2>@Model.Title</h2>
+                            </div>
+                            <div class="sale2_desc">
+                                <p>@Model.Description</p>
+                            </div>
+                            <div class="sale2_btn load_more_3">
+                                <a href="@(Model.ButtonUrl ?? "#!")">
+                                    <button type="button"
+                                            class="btn custom_btn rounded-pill px-5 py-3 text-white">
+                                        @Model.ButtonText
+                                        <i class="fas fa-long-arrow-alt-right"></i>
+                                    </button>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+}

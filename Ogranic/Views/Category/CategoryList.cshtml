@@ -1,0 +1,87 @@
+﻿@model List<Category>
+@{
+    ViewData["PageTitle"] = "Kategoriler";
+    ViewData["BreadcrumbParent"] = "Ürün Yönetimi";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+
+    var tumKategoriler = ViewBag.AllCategories as List<Ogranic.Entities.Category>;
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Kategoriler</h1>
+        <p class="page-desc">Ürün kategorilerini ve alt kategorileri yönetin.</p>
+    </div>
+    <a href="/Category/CreateCategory" class="btn-rc btn-rc-primary">
+        <i class="fas fa-plus"></i> Yeni Kategori Ekle
+    </a>
+</div>
+
+<div class="rc-card p-0" style="overflow:hidden;">
+    <table class="rc-table">
+        <thead>
+            <tr>
+                <th style="width:60px;">#</th>
+                <th>Kategori Adı</th>
+                <th>Slug</th>
+                <th>Üst Kategori</th>
+                <th style="width:160px; text-align:right;">İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                int sira = 1;
+                foreach (var item in Model)
+                {
+                    var ustKategoriAdi = item.ParentCategoryId.HasValue
+                        ? tumKategoriler?.FirstOrDefault(c => c.CategoryId == item.ParentCategoryId)?.Name
+                        : null;
+
+                    <tr>
+                        <td style="font-family:var(--font-mono); color:var(--text-muted);">@sira</td>
+                        <td style="font-weight:600; color:var(--text-primary);">
+                            @if (item.ParentCategoryId.HasValue)
+                            {
+                                <span style="color:var(--text-muted);"><i class="fas fa-level-up-alt fa-rotate-90"></i></span>
+                            }
+                            @item.Name
+                        </td>
+                        <td style="font-family:var(--font-mono); color:var(--text-secondary); font-size:13px;">@item.Slug</td>
+                        <td>
+                            @if (ustKategoriAdi != null)
+                            {
+                                <span class="rc-badge rc-badge-info">@ustKategoriAdi</span>
+                            }
+                            else
+                            {
+                                <span style="color:var(--text-muted);">— Ana Kategori</span>
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            <a href="/Category/UpdateCategory/@item.CategoryId"
+                               class="btn-rc btn-rc-ghost" style="padding:6px 12px;">
+                                <i class="fas fa-pen"></i>
+                            </a>
+                            <a href="/Category/DeleteCategory/@item.CategoryId"
+                               class="btn-rc btn-rc-danger" style="padding:6px 12px;"
+                               onclick="return confirm('Bu kategoriyi silmek istediğinize emin misiniz?');">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    sira++;
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="5" style="text-align:center; padding:40px; color:var(--text-muted);">
+                        <i class="fas fa-inbox" style="font-size:28px; display:block; margin-bottom:8px;"></i>
+                        Henüz kategori eklenmemiş.
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

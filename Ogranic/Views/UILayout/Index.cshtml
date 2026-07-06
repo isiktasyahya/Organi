@@ -1,0 +1,25 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="tr">
+@await Component.InvokeAsync("_LayoutHeadComponentPartial")
+<body>
+    <div class="body-wrap overflow-hidden">
+        <div class="backtotop">
+            <a href="#!" class="scroll">
+                <i class="far fa-arrow-up fw-bold"></i>
+            </a>
+        </div>
+        @await Component.InvokeAsync("_LayoutHeaderComponentPartial")
+        <main>
+            @RenderBody()
+        </main>
+        @await Component.InvokeAsync("_LayoutFooterComponentPartial")
+    </div>
+
+    @await Component.InvokeAsync("_LayoutSidebarComponentPartial")   
+
+    @await Component.InvokeAsync("_LayoutScriptComponentPartial")
+</body>
+</html>

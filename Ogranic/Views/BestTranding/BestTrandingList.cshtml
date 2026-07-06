@@ -1,0 +1,69 @@
+﻿@model List<BestTranding>
+@{
+    ViewData["PageTitle"] = "Trend Kartları";
+    ViewData["BreadcrumbParent"] = "Ana Sayfa Yönetimi";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Trend Kartları</h1>
+        <p class="page-desc">Ana sayfadaki "En Çok Tercih Edilenler" kartlarını yönetin.</p>
+    </div>
+    <a href="/BestTranding/CreateBestTranding" class="btn-rc btn-rc-primary">
+        <i class="fas fa-plus"></i> Yeni Kart Ekle
+    </a>
+</div>
+
+<div class="rc-card p-0" style="overflow:hidden;">
+    <table class="rc-table">
+        <thead>
+            <tr>
+                <th style="width:60px;">#</th>
+                <th style="width:80px;">Görsel</th>
+                <th>Başlık</th>
+                <th>Buton Metni</th>
+                <th style="width:160px; text-align:right;">İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                int sira = 1;
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td style="font-family:var(--font-mono); color:var(--text-muted);">@sira</td>
+                        <td>
+                            <img src="@item.ImageUrl" alt="@item.Title"
+                                 style="width:42px; height:42px; border-radius:6px; object-fit:cover; border:1px solid var(--mist);" />
+                        </td>
+                        <td style="font-weight:600; color:var(--text-primary);">@item.Title</td>
+                        <td style="color:var(--text-secondary);">@item.ButtonText</td>
+                        <td style="text-align:right;">
+                            <a href="/BestTranding/UpdateBestTranding/@item.BestTrandingId"
+                               class="btn-rc btn-rc-ghost" style="padding:6px 12px;">
+                                <i class="fas fa-pen"></i>
+                            </a>
+                            <a href="/BestTranding/DeleteBestTranding/@item.BestTrandingId"
+                               class="btn-rc btn-rc-danger" style="padding:6px 12px;"
+                               onclick="return confirm('Bu kartı silmek istediğinize emin misiniz?');">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    sira++;
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="5" style="text-align:center; padding:40px; color:var(--text-muted);">
+                        <i class="fas fa-inbox" style="font-size:28px; display:block; margin-bottom:8px;"></i>
+                        Henüz kart eklenmemiş.
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,35 @@
+﻿@{
+    ViewData["Title"] = "Sipariş Tamamlandı";
+    Layout = "~/Views/UILayout/Index.cshtml";
+}
+
+<section class="sec_space_large">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6 text-center">
+                <div style="padding:60px 40px;background:#fff;border-radius:20px;box-shadow:0 10px 40px rgba(0,0,0,0.08);">
+                    <div style="width:100px;height:100px;margin:0 auto 30px;background:linear-gradient(135deg,#16a34a,#15803d);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+                        <i class="fas fa-check" style="font-size:48px;color:#fff;"></i>
+                    </div>
+
+                    <h2 style="color:#14532d;font-weight:700;margin-bottom:12px;">Siparişiniz Alındı! 🎉</h2>
+                    <p style="color:#6b7280;font-size:16px;margin-bottom:8px;">
+                        Siparişiniz başarıyla oluşturuldu. En kısa sürede hazırlanıp kargoya verilecek.
+                    </p>
+
+                    @if (ViewBag.OrderNumber != null)
+                    {
+                        <div style="background:#f0fdf4;border:2px dashed #16a34a;border-radius:12px;padding:16px;margin:24px 0;">
+                            <span style="color:#15803d;font-size:14px;">Sipariş Numaranız</span>
+                            <h3 style="color:#16a34a;font-weight:700;margin:4px 0 0;">@ViewBag.OrderNumber</h3>
+                        </div>
+                    }
+
+                    <a href="/Default/ProductList" class="btn text-uppercase text-white rounded-pill mt-3" style="background:linear-gradient(135deg,#16a34a,#15803d);padding:14px 40px;">
+                        Alışverişe Devam Et
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

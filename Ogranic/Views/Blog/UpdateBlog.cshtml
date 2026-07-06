@@ -1,0 +1,83 @@
+﻿@model Blog
+@{
+    ViewData["PageTitle"] = "Blog Yazısını Düzenle";
+    ViewData["BreadcrumbParent"] = "Blog Yazıları";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Blog Yazısını Düzenle</h1>
+        <p class="page-desc">Seçili blog yazısını güncelleyin.</p>
+    </div>
+    <a href="/Blog/BlogList" class="btn-rc btn-rc-ghost">
+        <i class="fas fa-arrow-left"></i> Listeye Dön
+    </a>
+</div>
+
+<div class="rc-card" style="max-width:760px;">
+    <form asp-action="UpdateBlog" method="post">
+
+        <input type="hidden" asp-for="BlogId" />
+
+        <div class="mb-3">
+            <label class="rc-label">Başlık</label>
+            <input asp-for="Title" class="rc-input" required />
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="rc-label">Kategori / Etiket (Subtitle)</label>
+                <input asp-for="Subtitle" class="rc-input" />
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="rc-label">Yazar</label>
+                <input asp-for="AuthorName" class="rc-input" />
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="rc-label">Kısa Özet (Excerpt)</label>
+            <textarea asp-for="Excerpt" class="rc-input" rows="2"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="rc-label">İçerik (Content)</label>
+            <textarea asp-for="Content" class="rc-input" rows="5"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="rc-label">Görsel URL</label>
+            <input asp-for="ImageUrl" class="rc-input" />
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="rc-label">Yorum Sayısı</label>
+                <input asp-for="CommentCount" type="number" class="rc-input" />
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="rc-label">Yayın Tarihi</label>
+                <input asp-for="PublishedAt" type="date" class="rc-input"
+                       value="@Model.PublishedAt.ToString("yyyy-MM-dd")" />
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <label class="rc-label d-block mb-2">Durum</label>
+            <div class="d-flex align-items-center gap-2">
+                <input asp-for="IsPublished" type="checkbox"
+                       style="width:18px; height:18px; accent-color:var(--accent);" />
+                <span style="font-size:13.5px; color:var(--text-secondary);">Yayında (sitede gösterilsin)</span>
+            </div>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn-rc btn-rc-primary">
+                <i class="fas fa-check"></i> Güncelle
+            </button>
+            <a href="/Blog/BlogList" class="btn-rc btn-rc-ghost">İptal</a>
+        </div>
+
+    </form>
+</div>

@@ -1,0 +1,47 @@
+﻿@model Category
+@{
+    ViewData["PageTitle"] = "Yeni Kategori Ekle";
+    ViewData["BreadcrumbParent"] = "Kategoriler";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Yeni Kategori Ekle</h1>
+        <p class="page-desc">Yeni bir ürün kategorisi veya alt kategori oluşturun.</p>
+    </div>
+    <a href="/Category/CategoryList" class="btn-rc btn-rc-ghost">
+        <i class="fas fa-arrow-left"></i> Listeye Dön
+    </a>
+</div>
+
+<div class="rc-card" style="max-width:620px;">
+    <form asp-action="CreateCategory" method="post">
+
+        <div class="mb-3">
+            <label class="rc-label">Kategori Adı</label>
+            <input asp-for="Name" class="rc-input" placeholder="Örn: Sebzeler" required />
+        </div>
+
+        <div class="mb-3">
+            <label class="rc-label">Slug (URL dostu ad)</label>
+            <input asp-for="Slug" class="rc-input" placeholder="Örn: sebzeler" />
+        </div>
+
+        <div class="mb-4">
+            <label class="rc-label">Üst Kategori (opsiyonel)</label>
+            <select asp-for="ParentCategoryId" class="rc-input" asp-items="@ViewBag.ParentCategories">
+                <option value="">-- Yok (Ana Kategori) --</option>
+            </select>
+            <small style="color:var(--text-muted); font-size:12px;">Boş bırakırsan ana kategori olur.</small>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn-rc btn-rc-primary">
+                <i class="fas fa-check"></i> Kaydet
+            </button>
+            <a href="/Category/CategoryList" class="btn-rc btn-rc-ghost">İptal</a>
+        </div>
+
+    </form>
+</div>

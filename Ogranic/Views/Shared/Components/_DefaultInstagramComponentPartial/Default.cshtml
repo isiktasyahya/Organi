@@ -1,0 +1,29 @@
+﻿@model List<InstagramPost>
+<section class="instagram_section instagram_style_1 instagram_2 position-relative sec_space_xs_70"
+         data-aos="fade-up" data-aos-duration="1000">
+    <div class="container">
+        <div class="product_sec_sub_title d-flex justify-content-center align-items-center pb-2">
+            <i class="far fa-circle"></i>
+            <i class="far fa-circle"></i>
+            <i class="far fa-circle"></i>
+            <span class="px-2 text-uppercase">çiftliğimizden taze</span>
+            <i class="far fa-circle"></i>
+            <i class="far fa-circle"></i>
+            <i class="far fa-circle"></i>
+        </div>
+        <h2 class="instagram_title pb-5 text-center">Instagram'da Takip Et</h2>
+        <ul class="zoom-gallery instagram_image_content ul_li slideshow4_slider"
+            data-slick='{"dots": false}'>
+            @foreach (var item in Model)
+            {
+                <li style="padding:0 4px;">
+                    <a class="popup_image" href="@item.ImageUrl">
+                        <img src="@item.ImageUrl" alt="image_not_found" style="height:200px;">
+                        <i class="fab fa-instagram"></i>
+                        <span>@@yahya.i.56</span>
+                    </a>
+                </li>
+            }
+        </ul>
+    </div>
+</section>

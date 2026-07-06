@@ -1,0 +1,84 @@
+﻿@model List<Testimonial>
+@{
+    ViewData["PageTitle"] = "Müşteri Yorumları";
+    ViewData["BreadcrumbParent"] = "İçerik Yönetimi";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Müşteri Yorumları</h1>
+        <p class="page-desc">Sitede gösterilen müşteri yorumlarını yönetin.</p>
+    </div>
+    <a href="/Testimonial/CreateTestimoial" class="btn-rc btn-rc-primary">
+        <i class="fas fa-plus"></i> Yeni Yorum Ekle
+    </a>
+</div>
+<div class="rc-card p-0" style="overflow:hidden;">
+    <table class="rc-table">
+        <thead>
+            <tr>
+                <th style="width:60px;">#</th>
+                <th style="width:80px;">Görsel</th>
+                <th>Müşteri</th>
+                <th>Unvan</th>
+                <th>Yorum</th>
+                <th style="width:110px;">Durum</th>
+                <th style="width:160px; text-align:right;">İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                int sira = 1;
+                foreach (var item in Model)
+                {
+                    var kisaAciklama = item.Description != null && item.Description.Length > 60 ? item.Description.Substring(0, 60) + "..." : item.Description;
+
+                    <tr>
+                        <td style="font-family:var(--font-mono); color:var(--text-muted);">@sira</td>
+                        <td>
+                            <img src="@item.ImageUrl" alt="@item.NameSurname"
+                                 style="width:42px; height:42px; border-radius:50%; object-fit:cover; border:2px solid var(--mist);" />
+                        </td>
+                        <td style="font-weight:600; color:var(--text-primary);">@item.NameSurname</td>
+                        <td>
+                            <span class="rc-badge rc-badge-info">@item.Title</span>
+                        </td>
+                        <td style="max-width:320px;">@kisaAciklama</td>
+                        <td>
+                            @if (item.IsActive)
+                            {
+                                <span class="rc-badge rc-badge-success">Aktif</span>
+                            }
+                            else
+                            {
+                                <span class="rc-badge rc-badge-danger">Pasif</span>
+                            }
+                        </td>
+                        <td style="text-align:right;">
+                            <a href="/Testimonial/UpdateTestimonial/@item.TestimonialId"
+                               class="btn-rc btn-rc-ghost" style="padding:6px 12px;">
+                                <i class="fas fa-pen"></i>
+                            </a>
+                            <a href="/Testimonial/DeleteTestimonial/@item.TestimonialId"
+                               class="btn-rc btn-rc-danger" style="padding:6px 12px;"
+                               onclick="return confirm('Bu yorumu silmek istediğinize emin misiniz?');">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    sira++;
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="7" style="text-align:center; padding:40px; color:var(--text-muted);">
+                        <i class="fas fa-inbox" style="font-size:28px; display:block; margin-bottom:8px;"></i>
+                        Henüz yorum eklenmemiş.
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

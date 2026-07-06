@@ -1,0 +1,67 @@
+﻿@model List<Brand>
+@{
+    ViewData["PageTitle"] = "Referanslar";
+    ViewData["BreadcrumbParent"] = "İçerik Yönetimi";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Referanslar</h1>
+        <p class="page-desc">Ana sayfadaki referans/marka logolarını yönetin.</p>
+    </div>
+    <a href="/Brand/CreateBrand" class="btn-rc btn-rc-primary">
+        <i class="fas fa-plus"></i> Yeni Referans Ekle
+    </a>
+</div>
+
+<div class="rc-card p-0" style="overflow:hidden;">
+    <table class="rc-table">
+        <thead>
+            <tr>
+                <th style="width:60px;">#</th>
+                <th style="width:120px;">Logo</th>
+                <th>Görsel URL</th>
+                <th style="width:160px; text-align:right;">İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                int sira = 1;
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td style="font-family:var(--font-mono); color:var(--text-muted);">@sira</td>
+                        <td>
+                            <img src="@item.ImageUrl" alt="Referans"
+                                 style="max-width:80px; max-height:40px; object-fit:contain;" />
+                        </td>
+                        <td style="font-family:var(--font-mono); color:var(--text-secondary); font-size:13px;">@item.ImageUrl</td>
+                        <td style="text-align:right;">
+                            <a href="/Brand/UpdateBrand/@item.BrandId"
+                               class="btn-rc btn-rc-ghost" style="padding:6px 12px;">
+                                <i class="fas fa-pen"></i>
+                            </a>
+                            <a href="/Brand/DeleteBrand/@item.BrandId"
+                               class="btn-rc btn-rc-danger" style="padding:6px 12px;"
+                               onclick="return confirm('Bu referansı silmek istediğinize emin misiniz?');">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    sira++;
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="4" style="text-align:center; padding:40px; color:var(--text-muted);">
+                        <i class="fas fa-inbox" style="font-size:28px; display:block; margin-bottom:8px;"></i>
+                        Henüz referans eklenmemiş.
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
